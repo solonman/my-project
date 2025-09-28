@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>我的交互式任务工单</title>
+    <style>
+        /* CSS样式保持不变，或者你可以用上一课美化过的版本 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #4a4a4a;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .task-adder {
+            margin-top: 20px;
+            display: flex;
+        }
+        #newTaskInput {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>我的任务列表</h1>
+
+        <div class="task-adder">
+            <input type="text" id="newTaskInput" placeholder="输入一个新任务...">
+            <button onclick="addTask()">添加任务</button>
+        </div>
+
+        <h2>待办事项：</h2>
+        <ul id="taskList">
+            <li>主色调：红色、金色</li>
+            <li>需要包含产品Logo和活动二维码</li>
+        </ul>
+    </div>
+
+    <script>
+        // 这是JavaScript注释
+
+        // 我们定义一个“函数”，它是一段可以被重复调用的代码块
+        function addTask() {
+            // 1. 找到输入框这个HTML元素，并获取里面的文字
+            const inputElement = document.getElementById('newTaskInput');
+            const taskText = inputElement.value;
+
+            // 2. 检查一下，如果用户啥也没输入，就弹个窗提醒他
+            if (taskText === "") {
+                alert("请输入任务内容！");
+                return; // 结束这个函数，不往下执行了
+            }
+
+            // 3. 找到那个任务列表<ul>
+            const listElement = document.getElementById('taskList');
+
+            // 4. 在内存中创建一个全新的<li>元素
+            const newListItem = document.createElement('li');
+
+            // 5. 把用户输入的文字，放进这个新的<li>里面
+            newListItem.textContent = taskText;
+
+            // 6. 把这个新的<li>元素，添加到<ul>列表的末尾
+            listElement.appendChild(newListItem);
+
+            // 7. (锦上添花) 添加完之后，清空输入框，方便用户继续输入
+            input
